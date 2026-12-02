@@ -1,8 +1,5 @@
 ## License
 
-[![Code License: AGPL v3](https://shields.io)](./LICENSE)
-[![Assets License: CC BY-NC-SA 4.0](https://shields.io)](./assets/LICENSE)
-
 This project is dual-licensed depending on the type of files:
 
 * **Source Code** (HTML, CSS, JavaScript, and scripts) is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** - see the [LICENSE](./LICENSE) file for details.
