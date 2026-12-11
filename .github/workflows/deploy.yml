@@ -1,0 +1,46 @@
+name: Deploy to Hosting via FTP
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Upload files to FTP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Шаг 1: Загружаем содержимое папки public/ в корень сайта (/www/timjul.h1n.ru/)
+      - name: Deploy public files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./public/
+          server-dir: /www/timjul.h1n.ru/
+          dangerous-clean-slate: false
+
+      # Шаг 2: Загружаем закрытые папки (config, src, views) на уровень выше (в /www/)
+      - name: Deploy private backend files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: /www/
+          exclude: |
+            **/.git*
+            **/.github/**
+            **/public/**
+            **/database/**
+            **/.env
+            **/.env.example
+            **/LICENSE
+            **/README.md
+            **/proxyai.md
